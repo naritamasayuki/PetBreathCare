@@ -2,6 +2,7 @@
 
 最終更新日: 2026-12-28
 Bundle ID: `jp.antigravity.petbreath`
+Apple ID (App Store Connect): `6853084309`
 サポートURL: `https://naritamasayuki.github.io/PetBreathCare/`
 プライバシーポリシーURL: `https://naritamasayuki.github.io/PetBreathCare/privacy.html`
 利用規約URL: `https://naritamasayuki.github.io/PetBreathCare/terms.html`
