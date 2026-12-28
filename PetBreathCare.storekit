@@ -1,0 +1,172 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : ""
+      }
+    ]
+  },
+  "identifier" : "7A9B3C1D-4E5F-46A7-8B9C-0D1E2F3A4B5C",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4800",
+      "familyShareable" : false,
+      "internalID" : "6600000003",
+      "localizations" : [
+        {
+          "description" : "一度の購入で多頭登録・全期間履歴・長期PDF・広告非表示をずっと利用できます。",
+          "displayName" : "Proプラン（買い切り）",
+          "locale" : "ja"
+        },
+        {
+          "description" : "One-time purchase for unlimited pets, full history, PDF exports, and no ads forever.",
+          "displayName" : "Pro Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "一次购买，永久解锁多宠管理、全部历史、PDF 导出与去广告。",
+          "displayName" : "Pro 终身版",
+          "locale" : "zh_Hans"
+        },
+        {
+          "description" : "一次購買，永久解鎖多寵管理、全部歷史、PDF 匯出與無廣告。",
+          "displayName" : "Pro 終身版",
+          "locale" : "zh_Hant"
+        }
+      ],
+      "productID" : "jp.antigravity.petbreath.pro.lifetime",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6600000000",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 788600000,
+    "_locale" : "ja",
+    "_storefront" : "JPN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "6600000100",
+      "localizations" : [
+        {
+          "description" : "犬・猫の呼吸数＆心臓ケア記録 Pro プラン",
+          "displayName" : "呼吸数ケア Pro",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Pet Heart & Breath Pro",
+          "displayName" : "Pet Heart & Breath Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "PetBreathCare Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "2400",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6600000001",
+          "introductoryOffer" : {
+            "internalID" : "6600000011",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "7日間無料お試し付き。多頭登録・全期間履歴・長期PDF・広告非表示。",
+              "displayName" : "Proプラン（年額）",
+              "locale" : "ja"
+            },
+            {
+              "description" : "Includes a 7-day free trial. Unlimited pets, full history, PDF exports & no ads.",
+              "displayName" : "Pro Yearly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "含 7 天免费试用。解锁多宠管理、全部历史、PDF 导出与去广告。",
+              "displayName" : "Pro 年付",
+              "locale" : "zh_Hans"
+            },
+            {
+              "description" : "含 7 天免費試用。解鎖多寵管理、全部歷史、PDF 匯出與無廣告。",
+              "displayName" : "Pro 年付",
+              "locale" : "zh_Hant"
+            }
+          ],
+          "productID" : "jp.antigravity.petbreath.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Yearly",
+          "subscriptionGroupID" : "6600000100",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "300",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6600000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "多頭登録・全期間履歴・長期PDF出力・広告非表示が利用できます。",
+              "displayName" : "Proプラン（月額）",
+              "locale" : "ja"
+            },
+            {
+              "description" : "Unlimited pets, full history, long-term PDF exports & no ads.",
+              "displayName" : "Pro Monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "解锁多宠管理、全部历史、长期 PDF 导出与去广告。",
+              "displayName" : "Pro 月付",
+              "locale" : "zh_Hans"
+            },
+            {
+              "description" : "解鎖多寵管理、全部歷史、長期 PDF 匯出與無廣告。",
+              "displayName" : "Pro 月付",
+              "locale" : "zh_Hant"
+            }
+          ],
+          "productID" : "jp.antigravity.petbreath.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Pro Monthly",
+          "subscriptionGroupID" : "6600000100",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
