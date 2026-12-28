@@ -105,4 +105,10 @@ final class PetBreathCareTests: XCTestCase {
         XCTAssertGreaterThan(data.count, 1000)
         XCTAssertTrue(data.starts(with: "%PDF".data(using: .ascii)!))
     }
+
+    @MainActor
+    func testAdManagerVisibilityByProStatus() {
+        XCTAssertTrue(AdManager.shouldShowAds(isPro: false))
+        XCTAssertFalse(AdManager.shouldShowAds(isPro: true))
+    }
 }

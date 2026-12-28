@@ -28,6 +28,34 @@
           }
         }
       }
+    },
+    "NSUserTrackingUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used to personalize ads and help keep the app free. All features remain available even if you decline."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告の最適化および無料提供の継続のために使用します。許可しなくてもアプリの全機能をご利用いただけます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于优化广告并支持应用免费提供。即使不允许，您仍可使用全部功能。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於最佳化廣告並支援應用程式免費提供。即使不允許，您仍可使用全部功能。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

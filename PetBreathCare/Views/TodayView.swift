@@ -24,6 +24,7 @@ struct TodayView: View {
                         latestStatusCard(for: pet)
                         medicationCard(for: pet)
                         recommendedCareCard
+                        BannerAdContainer()
                     }
                 }
                 .padding()
