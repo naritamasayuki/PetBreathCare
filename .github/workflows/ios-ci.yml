@@ -1,0 +1,38 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Xcode バージョン確認
+        run: xcodebuild -version
+
+      - name: ビルド & ユニットテスト実行
+        run: |
+          DESTINATION=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          for runtime, devs in sorted(data.items(), reverse=True):
+              if 'iOS' in runtime:
+                  for d in devs:
+                      if d['name'].startswith('iPhone') and d.get('isAvailable', True):
+                          print(f'platform=iOS Simulator,id={d[\"udid\"]}')
+                          sys.exit(0)
+          sys.exit(1)
+          ")
+          echo "Using destination: $DESTINATION"
+          xcodebuild test \
+            -project PetBreathCare.xcodeproj \
+            -scheme PetBreathCare \
+            -destination "$DESTINATION" \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO
