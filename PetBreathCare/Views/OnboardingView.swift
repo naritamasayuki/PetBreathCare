@@ -70,12 +70,18 @@ struct OnboardingView: View {
                                     format: String(localized: "pet.threshold.warning.value", defaultValue: "注意ライン: %d 回/分"),
                                     warningThreshold
                                 ))
+                                .font(.subheadline)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                             }
                             Stepper(value: $alertThreshold, in: max(warningThreshold + 1, 20)...80) {
                                 Text(String(
                                     format: String(localized: "pet.threshold.alert.value", defaultValue: "要相談ライン: %d 回/分"),
                                     alertThreshold
                                 ))
+                                .font(.subheadline)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                             }
                         }
                     }

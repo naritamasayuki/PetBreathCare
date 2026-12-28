@@ -85,4 +85,24 @@ final class PetBreathCareTests: XCTestCase {
         XCTAssertNil(jsonObject?["location"])
         XCTAssertEqual(jsonObject?["category"] as? String, "featureRequest")
     }
+
+    func testPDFReportGenerationWithLongNoteAndEmptyCase() throws {
+        let pet = Pet(name: "ココア", species: .dog, breed: "チワワ", weightKg: 2.8)
+
+        XCTAssertThrowsError(
+            try PDFReportGenerator.generateReport(pet: pet, records: [], rangeLabel: "14日", locale: Locale(identifier: "ja_JP"))
+        )
+
+        let longNote = String(repeating: "お薬の後によく眠っており、呼吸は落ち着いています。", count: 5)
+        let records = [
+            BreathingRecord(pet: pet, tapCount: 12, durationSeconds: 30, bpm: 24.0, state: .sleeping, coughLevel: .none, appetiteLevel: .none, note: longNote),
+            BreathingRecord(pet: pet, tapCount: 16, durationSeconds: 30, bpm: 32.0, state: .resting, coughLevel: .mild, appetiteLevel: .none, note: "少し咳あり")
+        ]
+        let url = try PDFReportGenerator.generateReport(pet: pet, records: records, rangeLabel: "14日", locale: Locale(identifier: "ja_JP"))
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        let data = try Data(contentsOf: url)
+        XCTAssertGreaterThan(data.count, 1000)
+        XCTAssertTrue(data.starts(with: "%PDF".data(using: .ascii)!))
+    }
 }

@@ -130,17 +130,37 @@ enum PDFReportGenerator {
 
                 drawTableHeader()
 
-                // レコード行
+                // レコード行（メモ欄の長さに応じて行高を動的計算し、複数行に折り返す）
                 let footerReserve: CGFloat = 54
+                let minRowHeight: CGFloat = 22
+                let noteWidth = columns[4].width - 8
+                let noteParagraphStyle = NSMutableParagraphStyle()
+                noteParagraphStyle.lineBreakMode = .byWordWrapping
+                let cellAttrs: [NSAttributedString.Key: Any] = [.font: smallFont, .foregroundColor: UIColor.black]
+                let noteAttrs: [NSAttributedString.Key: Any] = [
+                    .font: smallFont,
+                    .foregroundColor: UIColor.black,
+                    .paragraphStyle: noteParagraphStyle
+                ]
+
                 for (index, record) in sorted.enumerated() {
-                    if currentY + 26 > pageRect.height - footerReserve {
+                    let noteText = record.note
+                    let noteBounding = (noteText as NSString).boundingRect(
+                        with: CGSize(width: noteWidth, height: .greatestFiniteMagnitude),
+                        options: [.usesLineFragmentOrigin, .usesFontLeading],
+                        attributes: noteAttrs,
+                        context: nil
+                    )
+                    let rowHeight = max(minRowHeight, ceil(noteBounding.height) + 10)
+
+                    if currentY + rowHeight + 4 > pageRect.height - footerReserve {
                         beginNewPage()
                         drawTableHeader()
                     }
 
                     if index % 2 == 1 {
                         UIColor(white: 0.97, alpha: 1.0).setFill()
-                        UIBezierPath(rect: CGRect(x: margin, y: currentY, width: contentWidth, height: 22)).fill()
+                        UIBezierPath(rect: CGRect(x: margin, y: currentY, width: contentWidth, height: rowHeight)).fill()
                     }
 
                     let dateStr = record.measuredAt.formatted(Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))
@@ -159,16 +179,15 @@ enum PDFReportGenerator {
                     case .alert: bpmColor = .systemRed
                     }
 
-                    let cellAttrs: [NSAttributedString.Key: Any] = [.font: smallFont, .foregroundColor: UIColor.black]
                     let bpmAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 9.5), .foregroundColor: bpmColor]
 
                     dateStr.draw(in: CGRect(x: columns[0].x + 4, y: currentY + 5, width: columns[0].width - 8, height: 15), withAttributes: cellAttrs)
                     bpmStr.draw(in: CGRect(x: columns[1].x + 4, y: currentY + 5, width: columns[1].width - 8, height: 15), withAttributes: bpmAttrs)
                     stateStr.draw(in: CGRect(x: columns[2].x + 4, y: currentY + 5, width: columns[2].width - 8, height: 15), withAttributes: cellAttrs)
                     symptomsStr.draw(in: CGRect(x: columns[3].x + 4, y: currentY + 5, width: columns[3].width - 8, height: 15), withAttributes: cellAttrs)
-                    record.note.draw(in: CGRect(x: columns[4].x + 4, y: currentY + 5, width: columns[4].width - 8, height: 15), withAttributes: cellAttrs)
+                    noteText.draw(in: CGRect(x: columns[4].x + 4, y: currentY + 5, width: noteWidth, height: rowHeight - 8), withAttributes: noteAttrs)
 
-                    currentY += 22
+                    currentY += rowHeight
                 }
 
                 // 医療免責フッター（最終ページ下部）
