@@ -12,8 +12,9 @@ final class AdManager: ObservableObject {
     static let testAppID = "ca-app-pub-3940256099942544~1458002511"
     static let testBannerUnitID = "ca-app-pub-3940256099942544/2435281174"
 
-    /// 本番用ユニット ID（App Store 申請前に AdMob 管理画面の発行値へ差し替える）
-    static let productionBannerUnitID: String? = nil
+    /// 本番用ユニット ID（AdMob 発行済み）
+    static let productionAppID = "ca-app-pub-4261439423960578~6930950715"
+    static let productionBannerUnitID: String? = "ca-app-pub-4261439423960578/2378984692"
 
     /// 現在のビルドで使用するバナーユニット ID
     static var activeBannerUnitID: String {
