@@ -10,8 +10,8 @@ Apple ID (App Store Connect): `6853084309`
 ### 登録済み課金アイテム（App Store Connect / 175か国配信・日本JPY基準）
 - **買い切り（非消耗型）**: `jp.antigravity.petbreath.pro.lifetime`（Apple ID: `6853555423` / `¥5,000`・日本語表示名保存済み）
 - **サブスクリプショングループ**: `PetBreathCare Pro`（グループID: `22776291` / 日本語表示名保存済み）
-  - **年額**: `jp.antigravity.petbreath.pro.yearly`（Apple ID: `6853555999` / `¥2,500`・日本語表示名保存済み）
-  - **月額**: `jp.antigravity.petbreath.pro.monthly`（Apple ID: `6853556299` / `¥300`）
+  - **年額**: `jp.antigravity.petbreath.pro.yearly`（Apple ID: `6853555999` / `¥2,500`・**1週間無料お試しオファー設定済み**［2026-12-30〜終了日なし / 175か国］・日本語表示名保存済み）
+  - **月額**: `jp.antigravity.petbreath.pro.monthly`（Apple ID: `6853556299` / `¥300`・日本語表示名保存済み）
 
 ---
 
