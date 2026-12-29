@@ -7,6 +7,12 @@ Apple ID (App Store Connect): `6853084309`
 プライバシーポリシーURL: `https://naritamasayuki.github.io/PetBreathCare/privacy.html`
 利用規約URL: `https://naritamasayuki.github.io/PetBreathCare/terms.html`
 
+### 登録済み課金アイテム（App Store Connect）
+- **買い切り（非消耗型）**: `jp.antigravity.petbreath.pro.lifetime`（Apple ID: `6853555423`）
+- **サブスクリプショングループ**: `PetBreathCare Pro`（グループID: `22776291`）
+  - **年額**: `jp.antigravity.petbreath.pro.yearly`（Apple ID: `6853555999`）
+  - **月額**: `jp.antigravity.petbreath.pro.monthly`（Apple ID: `6853556299`）
+
 ---
 
 ## 日本語（ja）
