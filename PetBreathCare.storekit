@@ -14,7 +14,7 @@
   ],
   "products" : [
     {
-      "displayPrice" : "4800",
+      "displayPrice" : "5000",
       "familyShareable" : false,
       "internalID" : "6600000003",
       "localizations" : [
@@ -79,7 +79,7 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "2400",
+          "displayPrice" : "2500",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "6600000001",
