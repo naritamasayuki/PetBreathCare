@@ -36,6 +36,7 @@ struct PetBreathCareApp: App {
                 .task {
                     await storeManager.bootstrap()
                     await notificationManager.refreshAuthorizationStatus()
+                    await AdManager.shared.startIfNeeded(isPro: storeManager.isPro)
                 }
         }
         .modelContainer(sharedModelContainer)

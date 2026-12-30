@@ -13,10 +13,11 @@ Apple ID (App Store Connect): `6853084309`
   - **年額**: `jp.antigravity.petbreath.pro.yearly`（Apple ID: `6853555999` / `¥2,500`・**1週間無料お試しオファー設定済み**［2026-12-30〜終了日なし / 175か国］・日本語表示名保存済み）
   - **月額**: `jp.antigravity.petbreath.pro.monthly`（Apple ID: `6853556299` / `¥300`・日本語表示名保存済み）
 
-### 登録済み AdMob（本番 ID）
+### 登録済み AdMob（本番 ID / SDK 13.13.0 接続済み）
 - **App ID**: `ca-app-pub-4261439423960578~6930950715`
 - **Banner Unit ID (`Today Banner`)**: `ca-app-pub-4261439423960578/2378984692`
-- **公開済みアプリプライバシー**: `データの収集なし`（SDK 未リンク状態と整合済み。Google Mobile Ads SDK 接続時に `PrivacyInfo.xcprivacy` と同時に更新する）
+- **PrivacyInfo.xcprivacy**: `NSPrivacyTracking = true`（`DeviceID` / `AdvertisingData` / `ProductInteraction` 宣言済み）
+  - ※ 提出前に App Store Connect 側の「アプリのプライバシー」も同内容へ更新すること
 
 ---
 
