@@ -1,6 +1,6 @@
 # App Store 申請情報（下書き）
 
-最終更新日: 2026-12-28
+最終更新日: 2026-12-31
 Bundle ID: `jp.antigravity.petbreath`
 Apple ID (App Store Connect): `6853084309`
 サポートURL: `https://naritamasayuki.github.io/PetBreathCare/`
@@ -17,7 +17,7 @@ Apple ID (App Store Connect): `6853084309`
 - **App ID**: `ca-app-pub-4261439423960578~6930950715`
 - **Banner Unit ID (`Today Banner`)**: `ca-app-pub-4261439423960578/2378984692`
 - **PrivacyInfo.xcprivacy**: `NSPrivacyTracking = true`（`DeviceID` / `AdvertisingData` / `ProductInteraction` 宣言済み）
-  - ※ 提出前に App Store Connect 側の「アプリのプライバシー」も同内容へ更新すること
+  - **App Store Connect「アプリのプライバシー」公開済み（2026-12-31）**: `デバイスID`（サードパーティ広告 / トラッキングあり / 非関連付け）、`広告データ`（サードパーティ広告 / トラッキングあり / 非関連付け）、`製品の操作`（サードパーティ広告・アナリティクス / トラッキングなし / 非関連付け）
 
 ---
 
