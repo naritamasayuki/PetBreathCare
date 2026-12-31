@@ -51,6 +51,10 @@ Apple ID (App Store Connect): `6853084309`
 
   ※ 本アプリは獣医療機器ではなく、日々の記録を補助するツールです。診断や投薬判断の代替にはなりません。
 
+  利用規約（Apple Standard EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+  利用規約（アプリ独自）: https://naritamasayuki.github.io/PetBreathCare/terms.html
+  プライバシーポリシー: https://naritamasayuki.github.io/PetBreathCare/privacy.html
+
 ---
 
 ## English（en-US）
@@ -76,6 +80,10 @@ Apple ID (App Store Connect): `6853084309`
   - Ad-free experience
 
   Note: This app is a daily tracking tool, not a veterinary medical device, and does not replace professional diagnosis.
+
+  Terms of Use (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+  Terms of Use: https://naritamasayuki.github.io/PetBreathCare/terms.html
+  Privacy Policy: https://naritamasayuki.github.io/PetBreathCare/privacy.html
 
 ---
 
