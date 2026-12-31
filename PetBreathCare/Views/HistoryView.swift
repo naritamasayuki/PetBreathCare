@@ -55,6 +55,8 @@ struct HistoryView: View {
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .padding(.vertical, 24)
                         }
+                    } footer: {
+                        Text(String(localized: "medical.disclaimer.short", defaultValue: "※ 本レポートは飼い主による日々の記録を補助するものであり、獣医療上の診断を代替するものではありません。"))
                     }
 
                     if let summary = BreathingCalculator.summary(records: filteredRecords) {

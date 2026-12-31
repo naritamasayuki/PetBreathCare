@@ -141,6 +141,11 @@ struct TodayView: View {
                     .padding(.vertical, 12)
             }
             .buttonStyle(.borderedProminent)
+
+            // 医療免責事項（診断の代替ではない旨を常時明記）
+            Text(String(localized: "medical.disclaimer.full", defaultValue: "本アプリは獣医療機器ではなく、飼い主による日々の記録を補助するツールです。診断や投薬判断の代替にはなりません。異常を感じた場合は速やかにかかりつけの獣医師へご相談ください。"))
+                .font(.caption2)
+                .foregroundStyle(.secondary)
         }
         .padding()
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
