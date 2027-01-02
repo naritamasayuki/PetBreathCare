@@ -111,4 +111,18 @@ final class PetBreathCareTests: XCTestCase {
         XCTAssertTrue(AdManager.shouldShowAds(isPro: false))
         XCTAssertFalse(AdManager.shouldShowAds(isPro: true))
     }
+
+    func testParseOptionalPositiveDoubleAndAppetiteScore() {
+        XCTAssertEqual(BreathingCalculator.parseOptionalPositiveDouble("3.15"), 3.15)
+        XCTAssertEqual(BreathingCalculator.parseOptionalPositiveDouble(" 3,2 "), 3.2)
+        XCTAssertEqual(BreathingCalculator.parseOptionalPositiveDouble("120"), 120.0)
+        XCTAssertNil(BreathingCalculator.parseOptionalPositiveDouble(""))
+        XCTAssertNil(BreathingCalculator.parseOptionalPositiveDouble("0"))
+        XCTAssertNil(BreathingCalculator.parseOptionalPositiveDouble("-1.5"))
+        XCTAssertNil(BreathingCalculator.parseOptionalPositiveDouble("abc"))
+
+        XCTAssertEqual(BreathingCalculator.appetiteScore(for: .none), 2)
+        XCTAssertEqual(BreathingCalculator.appetiteScore(for: .mild), 1)
+        XCTAssertEqual(BreathingCalculator.appetiteScore(for: .frequent), 0)
+    }
 }

@@ -11,7 +11,30 @@ struct HistoryView: View {
     let pet: Pet?
     let onShowPaywall: () -> Void
 
+    private enum HistoryMetric: String, CaseIterable, Identifiable {
+        case breathing
+        case weight
+        case water
+        case appetite
+
+        var id: String { rawValue }
+
+        var localizedLabel: String {
+            switch self {
+            case .breathing:
+                return String(localized: "history.metric.breathing", defaultValue: "呼吸数")
+            case .weight:
+                return String(localized: "history.metric.weight", defaultValue: "体重")
+            case .water:
+                return String(localized: "history.metric.water", defaultValue: "飲水量")
+            case .appetite:
+                return String(localized: "history.metric.appetite", defaultValue: "食欲")
+            }
+        }
+    }
+
     @State private var selectedRange: HistoryRange = .twoWeeks
+    @State private var selectedMetric: HistoryMetric = .breathing
     @State private var shareURL: URL?
     @State private var errorMessage: String?
 
@@ -44,8 +67,15 @@ struct HistoryView: View {
                             }
                         }
 
+                        Picker(String(localized: "history.metric.label", defaultValue: "表示項目"), selection: $selectedMetric) {
+                            ForEach(HistoryMetric.allCases) { metric in
+                                Text(metric.localizedLabel).tag(metric)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+
                         if !filteredRecords.isEmpty {
-                            chartView(pet: pet, records: filteredRecords.reversed())
+                            metricChartView(pet: pet, records: filteredRecords.reversed())
                                 .frame(height: 220)
                                 .padding(.vertical, 8)
                         } else {
@@ -100,6 +130,19 @@ struct HistoryView: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
 
+                                if record.weightKg != nil || record.waterIntakeMl != nil {
+                                    HStack(spacing: 10) {
+                                        if let weight = record.weightKg {
+                                            Text(String(format: "%@: %.2f kg", String(localized: "history.metric.weight", defaultValue: "体重"), weight))
+                                        }
+                                        if let water = record.waterIntakeMl {
+                                            Text(String(format: "%@: %.0f mL", String(localized: "history.metric.water", defaultValue: "飲水量"), water))
+                                        }
+                                    }
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                }
+
                                 if !record.note.isEmpty {
                                     Text(record.note)
                                         .font(.caption)
@@ -143,6 +186,101 @@ struct HistoryView: View {
             } message: {
                 Text(errorMessage ?? "")
             }
+        }
+    }
+
+    @ViewBuilder
+    private func metricChartView(pet: Pet, records: [BreathingRecord]) -> some View {
+        switch selectedMetric {
+        case .breathing:
+            chartView(pet: pet, records: records)
+        case .weight:
+            let weighted = records.compactMap { r -> (Date, Double)? in
+                guard let w = r.weightKg else { return nil }
+                return (r.measuredAt, w)
+            }
+            if weighted.isEmpty {
+                emptyMetricNotice(String(localized: "history.weight.empty", defaultValue: "体重の記録がまだありません。計測画面で任意入力できます。"))
+            } else {
+                Chart {
+                    ForEach(Array(weighted.enumerated()), id: \.offset) { _, item in
+                        LineMark(
+                            x: .value("Date", item.0),
+                            y: .value("kg", item.1)
+                        )
+                        .interpolationMethod(.catmullRom)
+                        .foregroundStyle(.teal)
+
+                        PointMark(
+                            x: .value("Date", item.0),
+                            y: .value("kg", item.1)
+                        )
+                        .foregroundStyle(.teal)
+                    }
+                }
+            }
+        case .water:
+            let watered = records.compactMap { r -> (Date, Double)? in
+                guard let ml = r.waterIntakeMl else { return nil }
+                return (r.measuredAt, ml)
+            }
+            if watered.isEmpty {
+                emptyMetricNotice(String(localized: "history.water.empty", defaultValue: "飲水量の記録がまだありません。計測画面で任意入力できます。"))
+            } else {
+                Chart {
+                    ForEach(Array(watered.enumerated()), id: \.offset) { _, item in
+                        BarMark(
+                            x: .value("Date", item.0),
+                            y: .value("mL", item.1)
+                        )
+                        .foregroundStyle(.blue.gradient)
+                    }
+                }
+            }
+        case .appetite:
+            Chart {
+                ForEach(records) { record in
+                    BarMark(
+                        x: .value("Date", record.measuredAt),
+                        y: .value("Appetite", BreathingCalculator.appetiteScore(for: record.appetiteLevel))
+                    )
+                    .foregroundStyle(appetiteColor(record.appetiteLevel))
+                }
+            }
+            .chartYScale(domain: 0...2)
+            .chartYAxis {
+                AxisMarks(values: [0, 1, 2]) { value in
+                    AxisGridLine()
+                    AxisValueLabel {
+                        if let v = value.as(Int.self) {
+                            switch v {
+                            case 2:
+                                Text(SymptomLevel.none.localizedAppetiteLabel())
+                            case 1:
+                                Text(SymptomLevel.mild.localizedAppetiteLabel())
+                            default:
+                                Text(SymptomLevel.frequent.localizedAppetiteLabel())
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func emptyMetricNotice(_ message: String) -> some View {
+        Text(message)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func appetiteColor(_ level: SymptomLevel) -> Color {
+        switch level {
+        case .none: return .green
+        case .mild: return .orange
+        case .frequent: return .red
         }
     }
 

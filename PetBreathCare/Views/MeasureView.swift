@@ -21,6 +21,8 @@ struct MeasureView: View {
     @State private var measurementState: MeasurementState = .sleeping
     @State private var coughLevel: SymptomLevel = .none
     @State private var appetiteLevel: SymptomLevel = .none
+    @State private var weightText: String = ""
+    @State private var waterIntakeText: String = ""
     @State private var note: String = ""
     @State private var errorMessage: String?
 
@@ -165,6 +167,20 @@ struct MeasureView: View {
                             }
                             .pickerStyle(.segmented)
 
+                            HStack(spacing: 12) {
+                                TextField(String(localized: "measure.weight.placeholder", defaultValue: "体重 kg（任意）"), text: $weightText)
+                                    #if canImport(UIKit)
+                                    .keyboardType(.decimalPad)
+                                    #endif
+                                    .textFieldStyle(.roundedBorder)
+
+                                TextField(String(localized: "measure.water.placeholder", defaultValue: "飲水量 mL（任意）"), text: $waterIntakeText)
+                                    #if canImport(UIKit)
+                                    .keyboardType(.decimalPad)
+                                    #endif
+                                    .textFieldStyle(.roundedBorder)
+                            }
+
                             TextField(String(localized: "measure.note.placeholder", defaultValue: "メモ（例: お薬の後、よく眠っている）"), text: $note)
                                 .textFieldStyle(.roundedBorder)
                         }
@@ -282,12 +298,16 @@ struct MeasureView: View {
             state: measurementState,
             coughLevel: coughLevel,
             appetiteLevel: appetiteLevel,
+            weightKg: BreathingCalculator.parseOptionalPositiveDouble(weightText),
+            waterIntakeMl: BreathingCalculator.parseOptionalPositiveDouble(waterIntakeText),
             note: note.trimmingCharacters(in: .whitespacesAndNewlines)
         )
         modelContext.insert(record)
         do {
             try modelContext.save()
             resetMeasurement()
+            weightText = ""
+            waterIntakeText = ""
             note = ""
             coughLevel = .none
             appetiteLevel = .none

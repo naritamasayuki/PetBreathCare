@@ -13,6 +13,10 @@ final class BreathingRecord {
     var stateRaw: String = MeasurementState.sleeping.rawValue
     var coughLevelRaw: String = SymptomLevel.none.rawValue
     var appetiteLevelRaw: String = SymptomLevel.none.rawValue
+    /// 任意: 計測時の体重（kg）
+    var weightKg: Double?
+    /// 任意: 当日の飲水量（mL）
+    var waterIntakeMl: Double?
     var note: String = ""
     var createdAt: Date = Date()
 
@@ -25,6 +29,8 @@ final class BreathingRecord {
         state: MeasurementState = .sleeping,
         coughLevel: SymptomLevel = .none,
         appetiteLevel: SymptomLevel = .none,
+        weightKg: Double? = nil,
+        waterIntakeMl: Double? = nil,
         note: String = ""
     ) {
         self.id = UUID()
@@ -36,6 +42,8 @@ final class BreathingRecord {
         self.stateRaw = state.rawValue
         self.coughLevelRaw = coughLevel.rawValue
         self.appetiteLevelRaw = appetiteLevel.rawValue
+        self.weightKg = weightKg
+        self.waterIntakeMl = waterIntakeMl
         self.note = note
         self.createdAt = Date()
     }

@@ -63,4 +63,30 @@ enum BreathingCalculator {
         }
         return date.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale))
     }
+
+    /// 任意の正の数値を入力文字列から安全にパースする（カンマ小数点対応）
+    static func parseOptionalPositiveDouble(_ text: String) -> Double? {
+        let normalized = text
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+        guard !normalized.isEmpty,
+              let value = Double(normalized),
+              value.isFinite,
+              value > 0 else {
+            return nil
+        }
+        return (value * 100).rounded() / 100
+    }
+
+    /// 食欲レベルをグラフ表示用スコアへ変換する（普通=2 / 少なめ=1 / 食べない=0）
+    static func appetiteScore(for level: SymptomLevel) -> Int {
+        switch level {
+        case .none:
+            return 2
+        case .mild:
+            return 1
+        case .frequent:
+            return 0
+        }
+    }
 }
